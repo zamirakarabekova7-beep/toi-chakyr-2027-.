@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Азат &amp; Салтанат — Үйлөнүү үлпөт той</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #f7f2ea;
+      --cream: #efe6d8;
+      --gold: #c6a465;
+      --gold-deep: #9b793e;
+      --sage: #7c948b;
+      --ink: #2b2723;
+      --muted: #6c6359;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(198,164,101,0.16), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(124,148,139,0.18), transparent 45%),
+        linear-gradient(180deg, var(--ivory), var(--cream));
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 1. 3D Ачылуучу сарай эшиги (1000161817.jpg) */
+    #doorGate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      perspective: 1800px;
+      background: #1a1714;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #doorGate.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .door-panel {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      background-image: url('1000161817.jpg');
+      background-size: 200% 100%;
+      background-repeat: no-repeat;
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: inset 0 0 70px rgba(0,0,0,0.28);
+      transition: transform 2.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .door-left {
+      background-position: left center;
+      transform-origin: left center;
+      border-right: 2px solid var(--gold);
+    }
+    .door-right {
+      background-position: right center;
+      transform-origin: right center;
+      border-left: 2px solid var(--gold);
+    }
+    #doorGate.opening .door-left { transform: rotateY(-108deg); }
+    #doorGate.opening .door-right { transform: rotateY(108deg); }
+
+    .open-door-btn {
+      position: fixed;
+      left: 50%;
+      bottom: 7%;
+      transform: translateX(-50%);
+      z-index: 120;
+      padding: 15px 34px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: rgba(247,242,234,0.96);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.34);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .open-door-btn:hover {
+      transform: translateX(-50%) scale(1.04);
+      background: #fff;
+    }
+    .open-door-btn.hidden { display: none; }
+
+    /* Музыка баскычы */
+    .music-toggle {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(247,242,234,0.92);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Учуучу желекчелер */
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -30px;
+      width: 12px;
+      height: 18px;
+      border-radius: 60% 10% 60% 10%;
+      background: radial-gradient(circle at 30% 30%, #fff4f6, #e7b8c2);
+      opacity: 0.72;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(540deg); }
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 18px 90px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* 2. Кармашкан кол — чакыруу баракчасы (1000161821.jpg) */
+    .hands-hero {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 2px solid rgba(198,164,101,0.75);
+      box-shadow: 0 24px 60px rgba(43,39,35,0.18);
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        linear-gradient(180deg, rgba(35,28,22,0.34), rgba(35,28,22,0.62)),
+        url('1000161821.jpg') center/cover no-repeat;
+    }
+    .hands-hero::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(255,244,218,0.78);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    .hands-card-text {
+      position: relative;
+      z-index: 2;
+      padding: 36px 24px;
+      color: #fffaf0;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.52);
+    }
+    .hands-kicker {
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      color: #f4dfae;
+    }
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.2rem, 8vw, 5.5rem);
+      line-height: 1.08;
+      color: #fffdf7;
+      margin-bottom: 10px;
+    }
+    .wedding-phrase {
+      font-style: italic;
+      font-size: clamp(1.5rem, 3.6vw, 2.35rem);
+      color: #f7e6be;
+      margin-bottom: 18px;
+    }
+    .date-badge {
+      display: inline-block;
+      padding: 8px 22px;
+      border: 1px solid rgba(247,230,190,0.85);
+      border-radius: 999px;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      background: rgba(0,0,0,0.28);
+    }
+
+    /* 3. Бирюза / ачык жашыл кутуча (1000161818.jpg) жана удаалаш баракчалар */
+    .section { margin-top: 56px; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--gold-deep);
+      margin-bottom: 18px;
+    }
+
+    .box-stage {
+      background: linear-gradient(145deg, rgba(124,148,139,0.22), rgba(255,255,255,0.8));
+      border: 1.5px solid rgba(124,148,139,0.65);
+      border-radius: 24px;
+      padding: 32px 22px;
+      box-shadow: 0 18px 45px rgba(58,86,82,0.12);
+    }
+    .turquoise-box {
+      position: relative;
+      overflow: hidden;
+      max-width: 480px;
+      min-height: 240px;
+      margin: 0 auto 28px;
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(24,42,39,0.28), rgba(24,42,39,0.62)),
+        url('1000161818.jpg') center/cover no-repeat;
+      border: 2px solid var(--gold);
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      color: #fffdf9;
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .turquoise-box:hover { transform: translateY(-3px); }
+    .turquoise-box.open {
+      box-shadow: 0 0 0 4px rgba(198,164,101,0.45);
+    }
+
+    .cards-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .invite-card {
+      background: #fffdf9;
+      border: 1px solid rgba(198,164,101,0.65);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .invite-card.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .invite-card h3 {
+      color: var(--gold-deep);
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    /* Жубайлардын референс кадрлары (1000161820.jpg, 1000161822.jpg) */
+    .couple-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .photo-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(198,164,101,0.7);
+      background: #fffdf9;
+      box-shadow: 0 14px 32px rgba(43,39,35,0.12);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Санак */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      text-align: center;
+    }
+    .cd-item {
+      background: rgba(255,253,249,0.92);
+      border: 1px solid rgba(198,164,101,0.55);
+      border-radius: 16px;
+      padding: 18px 8px;
+    }
+    .cd-num {
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: var(--gold-deep);
+    }
+
+    /* 4. Ресторан жана дарек картасы (1000161819.jpg) */
+    .venue-box {
+      border-radius: 24px;
+      border: 2px solid rgba(198,164,101,0.78);
+      background:
+        linear-gradient(180deg, rgba(33,27,20,0.42), rgba(33,27,20,0.72)),
+        url('1000161819.jpg') center/cover no-repeat;
+      color: #fffaf0;
+      padding: 58px 26px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(43,39,35,0.18);
+    }
+    .venue-box h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 5vw, 3.6rem);
+      color: #fae4b2;
+      margin-bottom: 8px;
+    }
+    .copy-btn {
+      margin-top: 16px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1px solid #fae4b2;
+      background: rgba(255,250,240,0.18);
+      color: #fffdf8;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    /* RSVP */
+    .rsvp-form {
+      max-width: 520px;
+      margin: 0 auto;
+      background: rgba(255,253,249,0.94);
+      border: 1px solid rgba(198,164,101,0.6);
+      border-radius: 22px;
+      padding: 26px;
+      display: grid;
+      gap: 14px;
+    }
+    .rsvp-form input, .rsvp-form select, .rsvp-form button {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(155,121,62,0.45);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+    }
+    .rsvp-form button {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .rsvp-msg {
+      text-align: center;
+      color: var(--sage);
+      font-size: 1.2rem;
+      min-height: 28px;
+    }
+  </style>
+</head>
+<body>
+  <audio id="weddingAudio" src="wedding-music.mp3" preload="auto" loop></audio>
+
+  <div class="petals" id="petals"></div>
+
+  <button class="music-toggle" id="musicBtn" type="button">♪ Күү: Өчүк</button>
+
+  <!-- 1. 3D Сарай эшиги -->
+  <div id="doorGate">
+    <div class="door-panel door-left"></div>
+    <div class="door-panel door-right"></div>
+  </div>
+  <button class="open-door-btn" id="openDoorBtn" type="button">Эшикти ачуу &amp; Күүнү баштоо</button>
+
+  <main class="container">
+    <!-- 2. Кармашкан кол чакыруу баракчасы -->
+    <section class="hands-hero">
+      <div class="hands-card-text">
+        <div class="hands-kicker">Ардактуу коноктор</div>
+        <h1 class="couple-names">Азат &amp; Салтанат</h1>
+        <div class="wedding-phrase">үйлөнүү үлпөт той</div>
+        <div class="date-badge">2027-жыл · Салтанаттуу күн</div>
+      </div>
+    </section>
+
+    <!-- 3. Бирюза / ачык жашыл кутуча жана удаалаш баракчалар -->
+    <section class="section">
+      <h2 class="section-title">Сый кутучадан чыккан чакыруулар</h2>
+      <div class="box-stage">
+        <div class="turquoise-box" id="turquoiseBox">
+          <div style="font-size:1.35rem; letter-spacing:0.08em;">Бирюза кутучаны ачуу</div>
+          <div style="font-size:0.98rem; opacity:0.94; margin-top:6px;">Бассаңыз, баракчалар биринин артынан бири ачылат</div>
+        </div>
+        <div class="cards-stack" id="cardsStack">
+          <article class="invite-card">
+            <h3>1-баракча</h3>
+            <p>Жүрөктөр бириккен күнү биздин кубанычыбызга ортоктош болуңуздар.</p>
+          </article>
+          <article class="invite-card">
+            <h3>2-баракча</h3>
+            <p>Ата-энелердин ак батасы менен жаңы үй-бүлөнүн башаты.</p>
+          </article>
+          <article class="invite-card">
+            <h3>3-баракча</h3>
+            <p>Кечки салтанат, ак дасторкон жана шаңдуу күүлөр сиздерди күтөт.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Жубайлардын референс кадрлары -->
+    <section class="section">
+      <h2 class="section-title">Түбөлүк көз ирмемдер</h2>
+      <div class="couple-gallery">
+        <div class="photo-frame"><img src="1000161820.jpg" alt="Жубайлардын гүл дестеси" /></div>
+        <div class="photo-frame"><img src="1000161822.jpg" alt="Нике күбөлүгү жана түгөйлөр" /></div>
+      </div>
+    </section>
+
+    <!-- Тойго чейинки убакыт -->
+    <section class="section">
+      <h2 class="section-title">Салтанатка чейин</h2>
+      <div class="countdown">
+        <div class="cd-item"><div class="cd-num" id="cdDays">00</div><div>Күн</div></div>
+        <div class="cd-item"><div class="cd-num" id="cdHours">00</div><div>Саат</div></div>
+        <div class="cd-item"><div class="cd-num" id="cdMins">00</div><div>Мүнөт</div></div>
+        <div class="cd-item"><div class="cd-num" id="cdSecs">00</div><div>Секунд</div></div>
+      </div>
+    </section>
+
+    <!-- 4. Ресторан жана дарек -->
+    <section class="section">
+      <h2 class="section-title">Той өтүүчү жай</h2>
+      <div class="venue-box">
+        <div style="letter-spacing:0.18em; text-transform:uppercase; font-size:0.95rem;">Сарай залы</div>
+        <h3>«Ак-Сарай» Банкеттик Залы</h3>
+        <p id="venueAddress">Бишкек ш., Салтанат көчөсү, 2027</p>
+        <button class="copy-btn" id="copyAddrBtn" type="button">Даректи көчүрүү</button>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section">
+      <h2 class="section-title">Катышууну ырастоо</h2>
+      <form class="rsvp-form" id="rsvpForm">
+        <input type="text" id="guestName" placeholder="Аты-жөнүңүз" required />
+        <select id="guestStatus">
+          <option value="Келебиз, буюрса!">Келебиз, буюрса!</option>
+          <option value="Жалгыз барам">Жалгыз барам</option>
+          <option value="Тилекке каршы, келе албайбыз">Тилекке каршы, келе албайбыз</option>
+        </select>
+        <button type="submit">Ырастоо</button>
+        <div class="rsvp-msg" id="rsvpMsg"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const audio = document.getElementById('weddingAudio');
+    const musicBtn = document.getElementById('musicBtn');
+    const doorGate = document.getElementById('doorGate');
+    const openDoorBtn = document.getElementById('openDoorBtn');
+    const turquoiseBox = document.getElementById('turquoiseBox');
+    const cards = Array.from(document.querySelectorAll('.invite-card'));
+
+    let isPlaying = false;
+    let cardsRevealed = false;
+
+    function updateMusicLabel() {
+      musicBtn.textContent = isPlaying ? '♪ Күү: Ойноп жатат' : '♪ Күү: Өчүк';
+    }
+
+    function playMusic() {
+      if (!audio) return;
+      audio.volume = 0.85;
+      audio.play().then(() => {
+        isPlaying = true;
+        updateMusicLabel();
+      }).catch(() => {
+        isPlaying = false;
+        updateMusicLabel();
+      });
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        updateMusicLabel();
+      } else {
+        playMusic();
+      }
+    });
+
+    function revealCardsSequentially() {
+      if (cardsRevealed) return;
+      cardsRevealed = true;
+      turquoiseBox.classList.add('open');
+      cards.forEach((card, i) => {
+        setTimeout(() => card.classList.add('revealed'), 350 + i * 550);
+      });
+    }
+
+    openDoorBtn.addEventListener('click', () => {
+      playMusic();
+      openDoorBtn.classList.add('hidden');
+      doorGate.classList.add('opening');
+      setTimeout(() => {
+        doorGate.classList.add('opened');
+        revealCardsSequentially();
+      }, 2400);
+    });
+
+    turquoiseBox.addEventListener('click', revealCardsSequentially);
+
+    // Желекчелер
+    const petalsWrap = document.getElementById('petals');
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (7 + Math.random() * 8) + 's';
+      p.style.animationDelay = (Math.random() * 6) + 's';
+      petalsWrap.appendChild(p);
+    }
+
+    // Санак (2027-жылдын 1-сентябры)
+    const targetDate = new Date('2027-09-01T17:00:00').getTime();
+    function tickCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+
+    // Даректи көчүрүү
+    document.getElementById('copyAddrBtn').addEventListener('click', () => {
+      const addr = document.getElementById('venueAddress').textContent.trim();
+      navigator.clipboard?.writeText(addr);
+      alert('Дарек көчүрүлдү: ' + addr);
+    });
+
+    // RSVP
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const status = document.getElementById('guestStatus').value;
+      document.getElementById('rsvpMsg').textContent = `Рахмат, ${name}! Жообуңуз сакталды: ${status}`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
