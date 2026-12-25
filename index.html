@@ -32,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* 1. 3D Ачылуучу сарай эшиги */
     #doorGate {
       position: fixed;
       inset: 0;
@@ -98,7 +97,6 @@
     }
     .open-door-btn.hidden { display: none; }
 
-    /* Музыка баскычы */
     .music-toggle {
       position: fixed;
       top: 18px;
@@ -115,7 +113,6 @@
       backdrop-filter: blur(8px);
     }
 
-    /* Учуучу желекчелер */
     .petals {
       position: fixed;
       inset: 0;
@@ -146,7 +143,6 @@
       z-index: 10;
     }
 
-    /* 2. Кармашкан кол — чакыруу баракчасы */
     .hands-hero {
       position: relative;
       border-radius: 26px;
@@ -207,7 +203,6 @@
       background: rgba(0,0,0,0.28);
     }
 
-    /* 3. Бирюза / ачык жашыл кутуча жана удаалаш баракчалар */
     .section { margin-top: 56px; }
     .section-title {
       text-align: center;
@@ -227,11 +222,11 @@
       position: relative;
       overflow: hidden;
       max-width: 480px;
-      min-height: 240px;
+      min-height: 260px;
       margin: 0 auto 28px;
       border-radius: 20px;
       background:
-        linear-gradient(180deg, rgba(24,42,39,0.28), rgba(24,42,39,0.62)),
+        linear-gradient(180deg, rgba(24,42,39,0.22), rgba(24,42,39,0.68)),
         url('IMG_20261219_203952_363.jpg') center/cover no-repeat;
       border: 2px solid var(--gold);
       padding: 26px 20px;
@@ -274,7 +269,6 @@
       margin-bottom: 8px;
     }
 
-    /* Жубайлардын кадрлары */
     .couple-gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -294,7 +288,6 @@
       display: block;
     }
 
-    /* Санак */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -313,7 +306,6 @@
       color: var(--gold-deep);
     }
 
-    /* 4. Ресторан жана дарек картасы */
     .venue-box {
       border-radius: 24px;
       border: 2px solid rgba(198,164,101,0.78);
@@ -343,7 +335,6 @@
       cursor: pointer;
     }
 
-    /* RSVP */
     .rsvp-form {
       max-width: 520px;
       margin: 0 auto;
@@ -385,7 +376,6 @@
 
   <button class="music-toggle" id="musicBtn" type="button">♪ Күү: Өчүк</button>
 
-  <!-- 1. 3D Сарай эшиги -->
   <div id="doorGate">
     <div class="door-panel door-left"></div>
     <div class="door-panel door-right"></div>
@@ -393,7 +383,6 @@
   <button class="open-door-btn" id="openDoorBtn" type="button">Эшикти ачуу &amp; Күүнү баштоо</button>
 
   <main class="container">
-    <!-- 2. Кармашкан кол чакыруу баракчасы -->
     <section class="hands-hero">
       <div class="hands-card-text">
         <div class="hands-kicker">Ардактуу коноктор</div>
@@ -403,7 +392,6 @@
       </div>
     </section>
 
-    <!-- 3. Бирюза / ачык жашыл кутуча жана удаалаш баракчалар -->
     <section class="section">
       <h2 class="section-title">Сый кутучадан чыккан чакыруулар</h2>
       <div class="box-stage">
@@ -428,7 +416,6 @@
       </div>
     </section>
 
-    <!-- Жубайлардын кадрлары -->
     <section class="section">
       <h2 class="section-title">Түбөлүк көз ирмемдер</h2>
       <div class="couple-gallery">
@@ -438,7 +425,6 @@
       </div>
     </section>
 
-    <!-- Тойго чейинки убакыт -->
     <section class="section">
       <h2 class="section-title">Салтанатка чейин</h2>
       <div class="countdown">
@@ -449,7 +435,6 @@
       </div>
     </section>
 
-    <!-- 4. Ресторан жана дарек -->
     <section class="section">
       <h2 class="section-title">Той өтүүчү жай</h2>
       <div class="venue-box">
@@ -460,7 +445,6 @@
       </div>
     </section>
 
-    <!-- RSVP -->
     <section class="section">
       <h2 class="section-title">Катышууну ырастоо</h2>
       <form class="rsvp-form" id="rsvpForm">
@@ -487,7 +471,11 @@
     let isPlaying = false;
     let cardsRevealed = false;
 
-    function updateMusicLabel() {
+    function updateMusicLabel(errMsg = '') {
+      if (errMsg) {
+        musicBtn.textContent = `♪ Күү: Ката (${errMsg})`;
+        return;
+      }
       musicBtn.textContent = isPlaying ? '♪ Күү: Ойноп жатат' : '♪ Күү: Өчүк';
     }
 
@@ -497,11 +485,15 @@
       audio.play().then(() => {
         isPlaying = true;
         updateMusicLabel();
-      }).catch(() => {
+      }).catch((err) => {
         isPlaying = false;
-        updateMusicLabel();
+        updateMusicLabel(err?.name || 'бөгөт');
       });
     }
+
+    audio.addEventListener('error', () => {
+      updateMusicLabel('файл табылбады');
+    });
 
     musicBtn.addEventListener('click', () => {
       if (isPlaying) {
@@ -534,7 +526,6 @@
 
     turquoiseBox.addEventListener('click', revealCardsSequentially);
 
-    // Желекчелер
     const petalsWrap = document.getElementById('petals');
     for (let i = 0; i < 22; i++) {
       const p = document.createElement('div');
@@ -545,7 +536,6 @@
       petalsWrap.appendChild(p);
     }
 
-    // Санак (2027-жылдын 1-сентябры)
     const targetDate = new Date('2027-09-01T17:00:00').getTime();
     function tickCountdown() {
       const diff = Math.max(0, targetDate - Date.now());
@@ -557,14 +547,12 @@
     tickCountdown();
     setInterval(tickCountdown, 1000);
 
-    // Даректи көчүрүү
     document.getElementById('copyAddrBtn').addEventListener('click', () => {
       const addr = document.getElementById('venueAddress').textContent.trim();
       navigator.clipboard?.writeText(addr);
       alert('Дарек көчүрүлдү: ' + addr);
     });
 
-    // RSVP
     document.getElementById('rsvpForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('guestName').value.trim();
